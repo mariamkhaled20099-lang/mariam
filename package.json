@@ -1,0 +1,39 @@
+{
+  "name": "testing3",
+  "version": "1.0.0",
+  "description": "test tesiting",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18",
+    "npm": ">=9"
+  },
+  "scripts": {
+    "postinstall": "node scripts/setup-workspace.js",
+    "verify": "cypress verify",
+    "test": "cypress run",
+    "test:open": "cypress open",
+    "test:headed": "cypress run --headed",
+    "test:chrome": "cypress run --browser chrome",
+    "test:firefox": "cypress run --browser firefox",
+    "test:spec": "cypress run --spec \"cypress/e2e/**/*.cy.js\"",
+    "test:file": "cypress run --spec"
+  },
+  "dependencies": {
+    "chai": "^6.2.2",
+    "cypress": "^15.12.0",
+    "mocha": "^11.7.5"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^24.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "@esbuild-plugins/node-modules-polyfill": "^0.2.2",
+    "esbuild": "^0.28.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": false,
+    "stepDefinitions": "cypress/e2e/step_definitions/**/*.js"
+  }
+}
